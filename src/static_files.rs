@@ -25,14 +25,12 @@ pub fn service() -> actix_files::Files {
 
 #[get("theme.css")]
 pub async fn theme_css() -> io::Result<NamedFile> {
-    NamedFile::open_async(&CONFIG.server.custom_theme_path)
-        .await
+    NamedFile::open(&CONFIG.server.custom_theme_path)
         .map(|file| file.use_etag(false).use_last_modified(false))
 }
 
 #[get("user.js")]
 pub async fn user_js() -> io::Result<NamedFile> {
-    NamedFile::open_async(&CONFIG.server.custom_script_path)
-        .await
+    NamedFile::open(&CONFIG.server.custom_script_path)
         .map(|file| file.use_etag(false).use_last_modified(false))
 }
