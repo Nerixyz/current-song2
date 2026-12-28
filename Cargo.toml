@@ -59,7 +59,7 @@ regex = "1.12.3"
 [target.'cfg(windows)'.dependencies]
 win-gsmtc = { path = "lib/win-gsmtc" }
 win-wrapper = { path = "lib/win-wrapper" }
-windows = "0.62"
+windows = "0.101"
 win-msgbox = "0.2"
 
 [target.'cfg(unix)'.dependencies]
